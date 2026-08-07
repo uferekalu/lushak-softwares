@@ -44,7 +44,7 @@ export default function SectionHeading({
       <h2
         className={cn(
           "text-4xl md:text-5xl lg:text-6xl font-bold mb-4",
-          tone === "dark" ? "text-surface-dark-foreground" : "text-ink-900"
+          tone === "dark" ? "text-surface-dark-foreground" : "text-content"
         )}
       >
         {title}
@@ -54,7 +54,7 @@ export default function SectionHeading({
           className={cn(
             "text-lg md:text-xl max-w-3xl",
             align === "center" && "mx-auto",
-            tone === "dark" ? "text-ink-300" : "text-ink-600"
+            tone === "dark" ? "text-ink-300" : "text-content-muted"
           )}
         >
           {subtitle}
