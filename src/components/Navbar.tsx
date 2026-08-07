@@ -9,7 +9,7 @@ import {
     useMotionValueEvent,
 } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Container, ThemeToggle } from "@/components/ui";
+import { Container, Logo, ThemeToggle } from "@/components/ui";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -83,11 +83,11 @@ export default function Navbar() {
                 className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-surface/95 border-b border-border shadow-xl"
             >
                 <Container className="py-5 md:py-6 flex items-center justify-between">
-                    <Link
-                        href="/"
-                        className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-content"
-                    >
-                        <span className="text-brand-500">LUSHAK</span> DATA
+                    <Link href="/" className="inline-flex items-center gap-2.5 md:gap-3">
+                        <Logo />
+                        <span className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-content">
+                            <span className="text-brand-500">LUSHAK</span> DATA
+                        </span>
                     </Link>
 
                     <div className="hidden lg:flex items-center space-x-10 xl:space-x-12">

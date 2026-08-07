@@ -11,7 +11,7 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
-import { Container } from "@/components/ui";
+import { Container, Logo } from "@/components/ui";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -41,7 +41,8 @@ export default function Footer() {
       <Container className="py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           <div className="space-y-6">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Logo />
               <span className="text-3xl md:text-4xl font-extrabold tracking-tight text-content">
                 <span className="text-brand-500">LUSHAK</span> DATA
               </span>
