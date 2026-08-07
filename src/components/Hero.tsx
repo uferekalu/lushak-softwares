@@ -44,13 +44,13 @@ const slides = [
 
 export default function Hero() {
   return (
-    // Fixed-dark decorative section — deliberately independent of the
-    // light/dark theme toggle (see globals.css token comments).
+    // Theme-reactive: light veil + dark text in light mode, dark veil +
+    // white text in dark mode. The photo itself doesn't change.
     <section className="relative h-screen overflow-hidden">
       <style jsx global>{`
         :root {
           --swiper-navigation-size: 32px;
-          --swiper-navigation-color: rgba(255, 255, 255, 0.7);
+          --swiper-navigation-color: var(--content);
         }
 
         .swiper-button-next,
@@ -95,14 +95,14 @@ export default function Hero() {
               data-swiper-parallax="-15%"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/70" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/80 dark:from-black/30 dark:via-black/50 dark:to-black/70" />
 
-            <div className="relative z-10 container mx-auto h-full flex flex-col justify-center items-center text-center text-white px-4 sm:px-8 md:px-12 lg:px-16">
+            <div className="relative z-10 container mx-auto h-full flex flex-col justify-center items-center text-center text-ink-900 dark:text-white px-4 sm:px-8 md:px-12 lg:px-16">
               <motion.h1
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, ease: "easeOut" }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-5 md:mb-6 leading-tight drop-shadow-xl"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-5 md:mb-6 leading-tight dark:drop-shadow-xl"
               >
                 {slide.title}
               </motion.h1>
@@ -111,7 +111,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, delay: 0.3 }}
-                className="text-base sm:text-lg md:text-xl lg:text-2xl max-w-xl lg:max-w-3xl mb-8 md:mb-12 drop-shadow-lg"
+                className="text-base sm:text-lg md:text-xl lg:text-2xl max-w-xl lg:max-w-3xl mb-8 md:mb-12 dark:drop-shadow-lg"
               >
                 {slide.desc}
               </motion.p>
