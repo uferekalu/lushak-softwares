@@ -72,8 +72,8 @@ const projects = [
 export default function PortfolioContent() {
   return (
     <main>
-      {/* Fixed-dark decorative hero band — independent of the theme toggle */}
-      <Section tone="dark" size="lg" animate={false} className="relative pt-32 md:pt-44 overflow-hidden">
+      {/* Hero — theme-reactive */}
+      <Section tone="light" size="lg" animate={false} className="relative pt-32 md:pt-44 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(59,130,246,0.15),transparent_50%)]" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -86,12 +86,12 @@ export default function PortfolioContent() {
 
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-8 leading-none tracking-tight">
               Real Impact,<br />
-              <span className="bg-gradient-to-r from-cyan-400 via-brand-400 to-accent-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-600 via-brand-600 to-accent-600 dark:from-cyan-400 dark:via-brand-400 dark:to-accent-500 bg-clip-text text-transparent">
                 Real Projects
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-ink-300 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-content-muted max-w-4xl mx-auto leading-relaxed">
               A curated showcase of digital products we&apos;ve built that solve real problems, scale to thousands of users, and generate measurable business value.
             </p>
           </motion.div>

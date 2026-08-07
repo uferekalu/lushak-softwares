@@ -38,8 +38,8 @@ const stats = [
 export default function AboutContent() {
     return (
         <main>
-            {/* Fixed-dark decorative hero band — independent of the theme toggle */}
-            <Section tone="dark" size="lg" animate={false} className="relative pt-32 md:pt-40 overflow-hidden">
+            {/* Hero — theme-reactive */}
+            <Section tone="light" size="lg" animate={false} className="relative pt-32 md:pt-40 overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[url('/images/tech-pattern.jpg')] bg-repeat" />
                 <div className="relative z-10 max-w-4xl mx-auto text-center">
                     <motion.div
@@ -49,16 +49,16 @@ export default function AboutContent() {
                     >
                         <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
                             Building the Future,<br />
-                            <span className="text-brand-400">One Line of Code at a Time</span>
+                            <span className="text-brand-600 dark:text-brand-400">One Line of Code at a Time</span>
                         </h1>
-                        <p className="text-xl md:text-2xl text-ink-300 mb-10 max-w-3xl mx-auto">
+                        <p className="text-xl md:text-2xl text-content-muted mb-10 max-w-3xl mx-auto">
                             LUSHAK DATA SYSTEMS is a registered Nigerian software development firm dedicated to creating elegant, powerful, and scalable digital solutions for businesses across industries.
                         </p>
                         <div className="flex flex-wrap justify-center gap-6">
-                            <Button href="/contact" variant="inverse">
+                            <Button href="/contact">
                                 Start Your Project
                             </Button>
-                            <Button href="/services" variant="outline">
+                            <Button href="/services" variant="secondary">
                                 Explore Services
                             </Button>
                         </div>
@@ -154,7 +154,7 @@ export default function AboutContent() {
                 </div>
             </Section>
 
-            {/* CTA */}
+            {/* CTA — brand-gradient band, intentionally fixed in both themes (see globals.css token comments) */}
             <Section tone="dark" size="lg" className="bg-gradient-cta text-center">
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}

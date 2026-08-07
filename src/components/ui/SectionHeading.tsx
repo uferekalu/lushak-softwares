@@ -9,18 +9,19 @@ interface SectionHeadingProps {
   title: ReactNode;
   subtitle?: ReactNode;
   align?: "center" | "left";
-  /** Use "dark" when the heading sits on a `Section tone="dark"` background. */
-  tone?: "light" | "dark";
   className?: string;
 }
 
-/** The eyebrow + h2 + subtitle pattern repeated at the top of nearly every section. */
+/**
+ * The eyebrow + h2 + subtitle pattern repeated at the top of nearly every
+ * section. Fully theme-reactive (content/content-muted tokens) — every
+ * Section this sits in is theme-reactive too, so there's no "dark" variant.
+ */
 export default function SectionHeading({
   eyebrow,
   title,
   subtitle,
   align = "center",
-  tone = "light",
   className,
 }: SectionHeadingProps) {
   return (
@@ -32,31 +33,13 @@ export default function SectionHeading({
       className={cn("mb-12 md:mb-16", align === "center" && "text-center mx-auto", className)}
     >
       {eyebrow && (
-        <span
-          className={cn(
-            "inline-block mb-4 px-4 py-1.5 rounded-full text-sm font-medium tracking-wide uppercase",
-            tone === "dark" ? "bg-brand-500/20 text-brand-300" : "bg-brand-50 text-brand-700"
-          )}
-        >
+        <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-sm font-medium tracking-wide uppercase bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300">
           {eyebrow}
         </span>
       )}
-      <h2
-        className={cn(
-          "text-4xl md:text-5xl lg:text-6xl font-bold mb-4",
-          tone === "dark" ? "text-surface-dark-foreground" : "text-content"
-        )}
-      >
-        {title}
-      </h2>
+      <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-content">{title}</h2>
       {subtitle && (
-        <p
-          className={cn(
-            "text-lg md:text-xl max-w-3xl",
-            align === "center" && "mx-auto",
-            tone === "dark" ? "text-ink-300" : "text-content-muted"
-          )}
-        >
+        <p className={cn("text-lg md:text-xl max-w-3xl text-content-muted", align === "center" && "mx-auto")}>
           {subtitle}
         </p>
       )}

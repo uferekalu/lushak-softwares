@@ -39,11 +39,19 @@ primitive.**
   Tailwind palette classes (`bg-blue-600`, `text-slate-700`) and never inline hex/rgba.
   - Theme-reactive tokens (`background`, `surface`, `surface-muted`, `surface-elevated`,
     `content`, `content-muted`, `border`) flip between light/dark automatically — use
-    these for normal page content, nav, footer, forms, cards.
-  - Fixed decorative tokens (`surface-dark`, the `brand`/`accent`/`ink` ramps,
-    `bg-gradient-hero`, `bg-gradient-cta`) are deliberately **not** theme-reactive — they
-    back the always-dark hero/CTA bands, which stay dark in both light and dark mode by
-    design. Don't "fix" this — it's intentional (see the audit doc for the reasoning).
+    these for **everything**, including hero sections. There is no "this section is
+    exempt from theming" pattern on this site — every page must look intentional in
+    both light and dark mode. Where a hero/decorative section needs different treatment
+    per theme (an overlay veil, a gradient text accent, a background vignette), do it
+    with Tailwind's `dark:` variant (enabled via `@custom-variant dark` in
+    `globals.css`) directly in the component — see `Hero.tsx` for the reference pattern.
+  - The **one** legitimate exception: the `bg-gradient-cta` brand-gradient CTA bands
+    (`Section tone="dark" className="bg-gradient-cta ..."`). These are a saturated
+    brand-colored banner, not a neutral "dark" surface, so they intentionally keep fixed
+    white text in both themes — the same pattern used by CTA banners on most
+    professional sites, independent of site-wide theme. Don't extend this exception to
+    anything else; if a section's background is a plain neutral dark (not this gradient),
+    it must be theme-reactive.
 - **UI kit** lives in [`src/components/ui/`](src/components/ui/), exported from its
   `index.ts`: `Container`, `Section`, `SectionHeading`, `Button`, `Card`, `Badge`,
   `Input`, `Textarea`, `FormField`, `Stat`, `ThemeToggle`. If you need a new recurring
