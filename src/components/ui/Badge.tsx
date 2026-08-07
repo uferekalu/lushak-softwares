@@ -5,7 +5,7 @@ type BadgeVariant = "eyebrow" | "tag" | "overlay";
 
 const variantClasses: Record<BadgeVariant, string> = {
   eyebrow:
-    "px-5 py-2 bg-brand-500/20 backdrop-blur-sm text-brand-300 uppercase tracking-wide text-sm font-medium",
+    "px-5 py-2 bg-brand-50 dark:bg-brand-500/20 backdrop-blur-sm text-brand-700 dark:text-brand-300 uppercase tracking-wide text-sm font-medium",
   tag: "px-3 py-1 bg-surface-muted text-content-muted text-xs font-medium",
   overlay: "px-4 py-2 bg-black/60 backdrop-blur-md text-white text-sm font-medium",
 };

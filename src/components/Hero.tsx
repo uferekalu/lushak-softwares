@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Parallax, Pagination, Navigation } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
+import { Autoplay, Parallax, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
 import "swiper/css/parallax";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 const slides = [
   {
@@ -42,48 +45,24 @@ const slides = [
   },
 ];
 
+const navButtonClasses =
+  "absolute top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-elevated/70 hover:bg-surface-elevated/90 backdrop-blur-sm text-content shadow-lg transition-colors duration-200";
+
 export default function Hero() {
+  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
+
   return (
     // Theme-reactive: light veil + dark text in light mode, dark veil +
     // white text in dark mode. The photo itself doesn't change.
     <section className="relative h-screen overflow-hidden">
-      <style jsx global>{`
-        :root {
-          --swiper-navigation-size: 32px;
-          --swiper-navigation-color: var(--content);
-        }
-
-        .swiper-button-next,
-        .swiper-button-prev {
-          transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-          :root {
-            --swiper-navigation-size: 17px;
-          }
-          .swiper-button-next,
-          .swiper-button-prev {
-            opacity: 0.8;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .swiper-button-next,
-          .swiper-button-prev {
-            --swiper-navigation-size: 17px;
-          }
-        }
-      `}</style>
-
       <Swiper
-        modules={[Autoplay, Parallax, Pagination, Navigation]}
+        modules={[Autoplay, Parallax, Pagination]}
         spaceBetween={0}
         slidesPerView={1}
         autoplay={{ delay: 6000, disableOnInteraction: false }}
         parallax={true}
         pagination={{ clickable: true, dynamicBullets: true }}
-        navigation={true}
+        onSwiper={setSwiperInstance}
         loop={true}
         className="h-full"
       >
@@ -97,7 +76,7 @@ export default function Hero() {
 
             <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/55 to-white/80 dark:from-black/30 dark:via-black/50 dark:to-black/70" />
 
-            <div className="relative z-10 container mx-auto h-full flex flex-col justify-center items-center text-center text-ink-900 dark:text-white px-4 sm:px-8 md:px-12 lg:px-16">
+            <div className="relative z-10 container mx-auto h-full flex flex-col justify-center items-center text-center text-ink-900 dark:text-white px-16 sm:px-10 md:px-12 lg:px-16">
               <motion.h1
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -129,6 +108,23 @@ export default function Hero() {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      <button
+        type="button"
+        onClick={() => swiperInstance?.slidePrev()}
+        aria-label="Previous slide"
+        className={cn(navButtonClasses, "left-3 sm:left-6")}
+      >
+        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+      </button>
+      <button
+        type="button"
+        onClick={() => swiperInstance?.slideNext()}
+        aria-label="Next slide"
+        className={cn(navButtonClasses, "right-3 sm:right-6")}
+      >
+        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+      </button>
     </section>
   );
 }

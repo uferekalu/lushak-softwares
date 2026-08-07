@@ -35,12 +35,16 @@ Add the route to `src/app/sitemap.ts` too.
 ## 3. Build the page from `src/components/ui/`
 
 - Wrap every visual block in `Section`, not a raw `<section>`.
-  - `tone="light"` / `tone="muted"` — normal, theme-reactive content sections. Use these
-    by default.
-  - `tone="dark"` — only for a deliberate, permanently-dark hero/CTA band (see
-    `CLAUDE.md` §"the one hard rule" for why this one tone is fixed, not
-    theme-reactive). Don't reach for this just because you want visual variety —
-    it's a specific brand-accent pattern, not a general "dark section" option.
+  - `tone="light"` / `tone="muted"` — use these for everything, **including hero
+    sections**. Every section on this site must be theme-reactive; there's no "exempt"
+    hero pattern. If a hero needs a different look per theme (an overlay veil, a
+    gradient text accent), do it with Tailwind's `dark:` variant directly in the
+    component — see `Hero.tsx` for the reference implementation.
+  - `tone="dark"` — reserve this **only** for the `bg-gradient-cta` brand-gradient CTA
+    banner pattern (see `CLAUDE.md` §"the one hard rule"). It is not a general "I want a
+    dark hero" option — using it for anything else reintroduces the exact bug that had
+    to be fixed sitewide once already (hero sections that silently ignored the theme
+    toggle).
   - `size="lg"` for hero-scale sections (`py-20 md:py-28`), default `size="md"` for
     normal ones (`py-16 md:py-20`).
 - Use `SectionHeading` for the eyebrow + title + subtitle pattern at the top of a

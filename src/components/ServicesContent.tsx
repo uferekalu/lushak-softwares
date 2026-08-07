@@ -142,9 +142,9 @@ const deliveryPractices = [
 export default function ServicesContent() {
   return (
     <main>
-      {/* Fixed-dark decorative hero band — independent of the theme toggle */}
-      <Section tone="dark" size="lg" animate={false} className="relative pt-32 md:pt-44 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-white/[0.03] bg-[size:60px_60px]" />
+      {/* Hero — theme-reactive */}
+      <Section tone="light" size="lg" animate={false} className="relative pt-32 md:pt-44 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 dark:opacity-100" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
@@ -154,12 +154,12 @@ export default function ServicesContent() {
 
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-8 leading-tight tracking-tight">
               Modern Software <br className="hidden sm:block" />
-              <span className="bg-gradient-to-r from-brand-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-600 via-cyan-600 to-teal-600 dark:from-brand-400 dark:via-cyan-400 dark:to-teal-400 bg-clip-text text-transparent">
                 Delivered at Its Best
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-ink-300 max-w-4xl mx-auto leading-relaxed mb-12">
+            <p className="text-xl md:text-2xl text-content-muted max-w-4xl mx-auto leading-relaxed mb-12">
               We combine clean architecture, domain-driven design, event sourcing, micro-frontends, serverless patterns,
               TypeScript-first development and continuous delivery to create maintainable, scalable, and delightful digital products.
             </p>
@@ -169,7 +169,7 @@ export default function ServicesContent() {
                 Start Your Project
                 <Zap className="w-5 h-5" />
               </Button>
-              <Button href="#industries" variant="outline" size="lg">
+              <Button href="#industries" variant="secondary" size="lg">
                 See Industry Solutions
               </Button>
             </div>
@@ -238,27 +238,26 @@ export default function ServicesContent() {
         </div>
       </Section>
 
-      {/* Modern Delivery Practices — fixed-dark decorative band */}
-      <Section tone="dark" size="lg">
+      {/* Modern Delivery Practices — theme-reactive */}
+      <Section tone="light" size="lg">
         <SectionHeading
           title="How We Deliver World-Class Software"
           subtitle="Modern development is no longer about writing code — it's about creating maintainable, evolvable systems that deliver continuous business value."
-          tone="dark"
         />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {deliveryPractices.map((item, i) => (
             <motion.div key={i} variants={fadeInUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <div className="bg-ink-900/60 backdrop-blur-sm p-8 rounded-2xl border border-ink-700/50 hover:border-brand-500/50 transition-all duration-300 h-full">
-                <h3 className="text-2xl font-bold mb-4 text-brand-300">{item.title}</h3>
-                <p className="text-ink-300">{item.desc}</p>
-              </div>
+              <Card hover={false} className="p-8 h-full hover:border-brand-500/50 transition-colors duration-300">
+                <h3 className="text-2xl font-bold mb-4 text-brand-600 dark:text-brand-300">{item.title}</h3>
+                <p className="text-content-muted">{item.desc}</p>
+              </Card>
             </motion.div>
           ))}
         </div>
       </Section>
 
-      {/* Final CTA */}
+      {/* Final CTA — brand-gradient band, intentionally fixed in both themes (see globals.css token comments) */}
       <Section tone="dark" size="lg" className="bg-gradient-cta text-center">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}

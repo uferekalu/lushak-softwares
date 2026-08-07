@@ -71,18 +71,32 @@ Defined in `src/app/globals.css` under `@theme`. Two categories:
 `content-muted`, `border`. Use these for anything that should look right in both themes:
 nav, footer, forms, cards, body copy.
 
-**Fixed decorative** (do not change with the toggle):
+**Fixed** (do not change with the toggle):
 `brand-*` (primary blue ramp), `accent-*` (indigo, gradient-only), `ink-*` (raw neutral
 swatches backing the tokens above), `surface-dark` / `surface-dark-foreground`,
-`bg-gradient-hero`, `bg-gradient-cta`, `success` / `error` / `warning`. The hero and CTA
-banner sections use `Section tone="dark"`, which is intentionally always-dark in both
-themes — this is a deliberate brand-accent band, the same pattern used by many
-light/dark-mode sites (a permanently-dark hero or footer band is common and doesn't
-break "seamless" theming, since that band was never light to begin with).
+`bg-gradient-hero`, `bg-gradient-cta`, `success` / `error` / `warning`.
 
-Before this branch, colors were hardcoded per-component with real drift: four
-near-duplicate dark hero gradients and two different CTA gradients existed across pages.
-They're now the two canonical tokens above.
+**Every section on the site is theme-reactive, including hero sections** — there is no
+"exempt" hero/CTA pattern. Early on this repo shipped hero bands as permanently-dark
+(`Section tone="dark"` with no `dark:` overrides), which read as broken/inconsistent
+once a user actually toggled the theme on a non-home page (see git history around
+"sitewide theme fixes" for the incident). The fix: hero sections use `Section
+tone="light"` (theme-reactive) and apply theme-specific treatment — an overlay veil, a
+gradient text accent, a background vignette — via Tailwind's `dark:` variant directly in
+the component. `Hero.tsx` is the reference implementation (light veil + dark text in
+light mode, dark veil + white text in dark mode; the photo itself doesn't change).
+
+The **one** legitimate use of the fixed tokens for a whole section: the `bg-gradient-cta`
+banner (`Section tone="dark" className="bg-gradient-cta ..."`), used for the final CTA
+on About/Services. It's a saturated brand-colored gradient, not a neutral dark surface,
+so it intentionally keeps fixed white text in both themes — the same pattern used by
+colored CTA banners on most professional sites, independent of site-wide theme. Don't
+extend this exception to anything else — if a section's background is a plain neutral
+dark rather than this specific gradient, it must be theme-reactive.
+
+Before the original design-token pass, colors were hardcoded per-component with real
+drift: four near-duplicate dark hero gradients and two different CTA gradients existed
+across pages. They're now the two canonical gradient tokens above.
 
 ## 4. Light/dark theme
 
@@ -96,8 +110,8 @@ They're now the two canonical tokens above.
 - `ThemeToggle` (`src/components/ui/ThemeToggle.tsx`) is the only place theme state is
   written. It also toggles a `.theme-transitioning` class for ~250ms so the whole page
   cross-fades instead of snapping — see the CSS rule at the bottom of `globals.css`.
-- Chrome (Navbar, Footer) and all `tone="light"`/`tone="muted"` `Section`s are fully
-  theme-reactive. The hero/CTA `tone="dark"` bands are not, by design (see §3).
+- Chrome (Navbar, Footer) and every `Section` on the site is fully theme-reactive,
+  including hero sections — see §3 for the one exception (`bg-gradient-cta` bands).
 
 ## 5. Contact form pipeline
 
@@ -167,7 +181,6 @@ SectionHeading/Card usage, metadata export, light vs. dark tone).
   `public/images` but aren't referenced anywhere. Likely intended as additional
   portfolio case studies; need real project descriptions before they're added (not
   fabricated here).
-- **Portfolio has only one project** — thin content, not a code problem.
 - **No automated tests** — no test runner is configured at all.
 - **No analytics** — no Vercel Analytics/Speed Insights or equivalent wired up.
 - **No Storybook / visual regression** for the new UI kit.
@@ -176,3 +189,20 @@ SectionHeading/Card usage, metadata export, light vs. dark tone).
   Vercel-managed project, but whether git-integration auto-deploy is actually enabled on
   `master` can't be confirmed from the repository and should be checked in the Vercel
   dashboard.
+
+### Follow-up fixes (later branches)
+
+- **Hero was fixed-dark, not theme-reactive** (found after merge) — the home page
+  `Hero` didn't respond to the theme toggle at all. Fixed by adding `dark:` variants for
+  the overlay veil, text color, and nav-arrow color.
+- **Every other hero band had the same bug, sitewide** (found after merge, once more) —
+  the About/Services/Portfolio hero bands and Services' "Modern Delivery Practices"
+  section were still using the fixed `Section tone="dark"` pattern from the original
+  design-token pass, so toggling the theme on any page but home visibly changed little.
+  `Badge`'s `eyebrow` variant and `SectionHeading` had the same non-reactive-color bug
+  underneath. All converted to theme-reactive (see §3/§4) — the only sections that still
+  intentionally stay fixed are the two `bg-gradient-cta` banners.
+- **Default Next.js favicon** → replaced with a brand "LS" mark via `next/og`
+  (`icon.tsx` / `apple-icon.tsx`).
+- **Portfolio expanded** to three projects (Protocol Department and Media Department
+  added, both built for the Presbyterian Church of Nigeria).
