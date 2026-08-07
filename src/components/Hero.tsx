@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Parallax, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/parallax";
+import { Button } from "@/components/ui";
 
 const slides = [
   {
@@ -44,11 +44,13 @@ const slides = [
 
 export default function Hero() {
   return (
+    // Fixed-dark decorative section — deliberately independent of the
+    // light/dark theme toggle (see globals.css token comments).
     <section className="relative h-screen overflow-hidden">
       <style jsx global>{`
         :root {
-          --swiper-navigation-size: 32px;           /* Smaller arrows */
-          --swiper-navigation-color: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+          --swiper-navigation-size: 32px;
+          --swiper-navigation-color: rgba(255, 255, 255, 0.7);
         }
 
         .swiper-button-next,
@@ -56,7 +58,6 @@ export default function Hero() {
           transition: all 0.3s ease;
         }
 
-        /* Even smaller on mobile */
         @media (max-width: 768px) {
           :root {
             --swiper-navigation-size: 17px;
@@ -67,7 +68,6 @@ export default function Hero() {
           }
         }
 
-        /* Hide arrows when too small screen if needed, but kept visible */
         @media (max-width: 480px) {
           .swiper-button-next,
           .swiper-button-prev {
@@ -121,12 +121,9 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, delay: 0.6 }}
               >
-                <Link
-                  href="/contact"
-                  className="inline-block bg-slate-950 hover:bg-slate-900 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-bold text-lg sm:text-xl transition-all duration-300 hover:scale-105 shadow-xl ring-1 ring-slate-700/70 border border-slate-700"
-                >
+                <Button href="/contact" size="lg">
                   Get Started Today
-                </Link>
+                </Button>
               </motion.div>
             </div>
           </SwiperSlide>

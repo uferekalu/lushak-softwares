@@ -1,15 +1,15 @@
 import Hero from "@/components/Hero";
 import ServicesOverview from "@/components/ServicesOverview";
 import ContactForm from "@/components/ContactForm";
-import AnimatedSection from "@/components/AnimatedSection";
+import { Section } from "@/components/ui";
 
 export default function Home() {
   return (
     <main className="pt-16">
       <Hero />
-      <AnimatedSection className="container mx-auto py-8">
+      <Section tone="light">
         <ServicesOverview />
-      </AnimatedSection>
+      </Section>
       <ContactForm />
     </main>
   );

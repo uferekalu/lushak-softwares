@@ -11,6 +11,7 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
+import { Container } from "@/components/ui";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -36,17 +37,17 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/60 text-slate-300">
-      <div className="container mx-auto px-6 py-16 md:py-20">
+    <footer className="bg-surface-muted border-t border-border text-content-muted">
+      <Container className="py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           <div className="space-y-6">
             <Link href="/" className="inline-block">
-              <span className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                <span className="text-blue-400">LUSHAK</span> DATA
+              <span className="text-3xl md:text-4xl font-extrabold tracking-tight text-content">
+                <span className="text-brand-500">LUSHAK</span> DATA
               </span>
             </Link>
-            <p className="text-slate-400 leading-relaxed max-w-xs">
-              Innovative software solutions & data systems for modern businesses. 
+            <p className="text-content-muted leading-relaxed max-w-xs">
+              Innovative software solutions & data systems for modern businesses.
               We turn ideas into powerful digital experiences.
             </p>
 
@@ -60,7 +61,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="text-slate-400 hover:text-blue-400 transition-colors duration-300"
+                    className="text-content-muted hover:text-brand-500 transition-colors duration-300"
                     whileHover={{ scale: 1.15, y: -3 }}
                     whileTap={{ scale: 0.95 }}
                     initial={{ opacity: 0, y: 10 }}
@@ -74,17 +75,17 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6 tracking-wide">Navigation</h3>
+            <h3 className="text-lg font-semibold text-content mb-6 tracking-wide">Navigation</h3>
             <ul className="space-y-4">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-blue-400 transition-colors duration-300 flex items-center group"
+                    className="text-content-muted hover:text-brand-500 transition-colors duration-300 flex items-center group"
                   >
                     <span className="relative">
                       {link.name}
-                      <span className="absolute left-0 bottom-[-4px] h-[2px] bg-blue-500 w-0 group-hover:w-full transition-all duration-300" />
+                      <span className="absolute left-0 bottom-[-4px] h-[2px] bg-brand-500 w-0 group-hover:w-full transition-all duration-300" />
                     </span>
                   </Link>
                 </li>
@@ -92,69 +93,48 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6 tracking-wide">Legal & Support</h3>
+            <h3 className="text-lg font-semibold text-content mb-6 tracking-wide">Legal</h3>
             <ul className="space-y-4">
               {legalLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-blue-400 transition-colors duration-300"
+                    className="text-content-muted hover:text-brand-500 transition-colors duration-300"
                   >
                     {link.name}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/faq"
-                  className="text-slate-400 hover:text-blue-400 transition-colors duration-300"
-                >
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/support"
-                  className="text-slate-400 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Support
-                </Link>
-              </li>
             </ul>
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-white mb-6 tracking-wide">Get in Touch</h3>
-            <ul className="space-y-5 text-slate-400">
+            <h3 className="text-lg font-semibold text-content mb-6 tracking-wide">Get in Touch</h3>
+            <ul className="space-y-5 text-content-muted">
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                <Mail className="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0" />
                 <a
                   href="mailto:info@lushaksoftwaresystems.com"
-                  className="hover:text-blue-400 transition-colors"
+                  className="hover:text-brand-500 transition-colors"
                 >
                   info@lushaksoftwaresystems.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                <Phone className="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0" />
                 <span>+234 813 014 9426</span>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                <MapPin className="w-5 h-5 text-brand-500 mt-0.5 flex-shrink-0" />
                 <span>Lagos, Nigeria</span>
               </li>
             </ul>
           </div>
         </div>
-        <div className="mt-16 pt-10 border-t border-slate-800/60 text-center md:flex md:items-center md:justify-between text-sm text-slate-500">
-          <p>
-            © {currentYear} LUSHAK DATA SYSTEMS. All rights reserved.
-          </p>
-          {/* <p className="mt-3 md:mt-0">
-            Built with passion & precision in Nigeria
-          </p> */}
+        <div className="mt-16 pt-10 border-t border-border text-center text-sm text-content-muted">
+          <p>© {currentYear} LUSHAK DATA SYSTEMS. All rights reserved.</p>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }
