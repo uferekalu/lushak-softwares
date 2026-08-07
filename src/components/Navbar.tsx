@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
     motion,
@@ -8,8 +8,8 @@ import {
     useScroll,
     useMotionValueEvent,
 } from "framer-motion";
-import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { Container, ThemeToggle } from "@/components/ui";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -25,6 +25,14 @@ export default function Navbar() {
     const pathname = usePathname();
     const { scrollY } = useScroll();
 
+    // Close the mobile menu on navigation, computed during render (not an
+    // effect) by tracking the previous pathname — avoids an extra render pass.
+    const [lastPathname, setLastPathname] = useState(pathname);
+    if (pathname !== lastPathname) {
+        setLastPathname(pathname);
+        setIsOpen(false);
+    }
+
     useMotionValueEvent(scrollY, "change", (latest) => {
         const previous = scrollY.getPrevious() ?? 0;
         if (latest > previous && latest > 150) {
@@ -33,10 +41,6 @@ export default function Navbar() {
             setHidden(false);
         }
     });
-
-    useEffect(() => {
-        setIsOpen(false);
-    }, [pathname]);
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -76,14 +80,14 @@ export default function Navbar() {
                 initial={{ y: -100 }}
                 animate={{ y: hidden ? -100 : 0 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-slate-950/95 border-b border-slate-800/60 shadow-xl"
+                className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-surface/95 border-b border-border shadow-xl"
             >
-                <div className="container mx-auto px-6 py-5 md:py-6 flex items-center justify-between">
+                <Container className="py-5 md:py-6 flex items-center justify-between">
                     <Link
                         href="/"
-                        className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white"
+                        className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-content"
                     >
-                        <span className="text-blue-400">LUSHAK</span> DATA
+                        <span className="text-brand-500">LUSHAK</span> DATA
                     </Link>
 
                     <div className="hidden lg:flex items-center space-x-10 xl:space-x-12">
@@ -98,13 +102,13 @@ export default function Navbar() {
                                     href={link.href}
                                     className={`
                     group relative text-lg font-semibold transition-colors duration-300
-                    ${isActive ? "text-white" : "text-slate-300 hover:text-white"}
+                    ${isActive ? "text-content" : "text-content-muted hover:text-content"}
                   `}
                                 >
                                     {link.name}
                                     <span
                                         className={`
-                      absolute left-0 bottom-[-8px] h-[3px] bg-blue-500 rounded-full
+                      absolute left-0 bottom-[-8px] h-[3px] bg-brand-500 rounded-full
                       transition-all duration-400 ease-out
                       ${isActive ? "w-full" : "w-0 group-hover:w-full"}
                     `}
@@ -114,29 +118,32 @@ export default function Navbar() {
                         })}
                     </div>
 
-                    <button
-                        onClick={toggleMenu}
-                        className="lg:hidden text-white focus:outline-none"
-                        aria-label="Toggle menu"
-                    >
-                        <motion.div
-                            animate={isOpen ? "open" : "closed"}
-                            className="flex flex-col justify-center items-center w-8 h-8 space-y-1.5"
+                    <div className="flex items-center gap-2 lg:gap-4">
+                        <ThemeToggle className="hidden lg:inline-flex" />
+
+                        <button
+                            onClick={toggleMenu}
+                            className="lg:hidden text-content focus:outline-none"
+                            aria-label="Toggle menu"
                         >
-                            {[0, 1, 2].map((i) => (
-                                <motion.span
-                                    key={i}
-                                    custom={i}
-                                    variants={lineVariants}
-                                    className="w-7 h-0.5 bg-white rounded-full origin-center"
-                                />
-                            ))}
-                        </motion.div>
-                    </button>
-                </div>
+                            <motion.div
+                                animate={isOpen ? "open" : "closed"}
+                                className="flex flex-col justify-center items-center w-8 h-8 space-y-1.5"
+                            >
+                                {[0, 1, 2].map((i) => (
+                                    <motion.span
+                                        key={i}
+                                        custom={i}
+                                        variants={lineVariants}
+                                        className="w-7 h-0.5 bg-content rounded-full origin-center"
+                                    />
+                                ))}
+                            </motion.div>
+                        </button>
+                    </div>
+                </Container>
             </motion.nav>
 
-            {/* Mobile Menu Overlay - unchanged since you like it */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
@@ -144,9 +151,9 @@ export default function Navbar() {
                         animate="open"
                         exit="closed"
                         variants={menuVariants}
-                        className="fixed inset-0 z-40 lg:hidden bg-slate-950/95 backdrop-blur-sm pt-20"
+                        className="fixed inset-0 z-40 lg:hidden bg-surface/98 backdrop-blur-sm pt-20"
                     >
-                        <div className="container mx-auto px-6">
+                        <Container>
                             <div className="flex flex-col space-y-8 text-2xl font-medium">
                                 {navLinks.map((link) => {
                                     const isActive =
@@ -159,7 +166,7 @@ export default function Navbar() {
                                                 href={link.href}
                                                 className={`
                           block py-3 transition-all duration-300
-                          ${isActive ? "text-blue-400 font-semibold" : "text-slate-200 hover:text-blue-400"}
+                          ${isActive ? "text-brand-500 font-semibold" : "text-content hover:text-brand-500"}
                         `}
                                                 onClick={() => setIsOpen(false)}
                                             >
@@ -170,16 +177,21 @@ export default function Navbar() {
                                 })}
                             </div>
 
-                            <motion.div variants={itemVariants} className="mt-12">
-                                <p className="text-slate-400 text-sm mb-2">Reach out directly</p>
+                            <motion.div variants={itemVariants} className="mt-10 flex items-center gap-4">
+                                <ThemeToggle className="bg-surface-muted" />
+                                <span className="text-content-muted text-sm">Toggle theme</span>
+                            </motion.div>
+
+                            <motion.div variants={itemVariants} className="mt-8">
+                                <p className="text-content-muted text-sm mb-2">Reach out directly</p>
                                 <a
                                     href="mailto:info@lushaksoftwaresystems.com"
-                                    className="text-blue-400 hover:text-blue-300 transition"
+                                    className="text-brand-500 hover:text-brand-600 transition"
                                 >
                                     info@lushaksoftwaresystems.com
                                 </a>
                             </motion.div>
-                        </div>
+                        </Container>
                     </motion.div>
                 )}
             </AnimatePresence>
