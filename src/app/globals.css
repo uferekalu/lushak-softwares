@@ -128,6 +128,18 @@ body {
   background-image: var(--gradient-cta);
 }
 
+/* Hide the browser scrollbar track on mobile widths — the page still
+   scrolls normally, it just doesn't render a visible scrollbar gutter. */
+@media (max-width: 767px) {
+  html {
+    scrollbar-width: none; /* Firefox */
+  }
+
+  html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+}
+
 /* Applied to <html> for ~250ms while the theme toggles, so the whole
    page cross-fades instead of snapping between light/dark. Scoped to a
    class (rather than a permanent `* { transition }`) so it never fights
