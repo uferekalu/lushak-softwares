@@ -41,6 +41,32 @@ const projects = [
     year: "2025",
     link: "https://quicksearchplus.com",
   },
+  {
+    id: 2,
+    title: "Protocol Department",
+    category: "Internal Operations Software",
+    description:
+      `A minister-tracking application built for the Presbyterian Church of Nigeria's
+      Protocol Department, handling secure phone-number-based login and account
+      registration for coordinating and tracking ministers across the organization.`,
+    image: "/images/protocol-department.png",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    year: "2026",
+    link: "https://frontend-omega-five-83.vercel.app/",
+  },
+  {
+    id: 3,
+    title: "Media Department",
+    category: "Internal Operations Software",
+    description:
+      `A broadcast and production coordination application built for the Presbyterian
+      Church of Nigeria's Media Department, giving the team a dedicated, secured portal
+      to manage their department's workflows.`,
+    image: "/images/media-department.png",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    year: "2026",
+    link: "https://media-frontend-beta.vercel.app/",
+  },
 ];
 
 export default function PortfolioContent() {
